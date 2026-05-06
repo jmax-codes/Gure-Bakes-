@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-gure-cream: #FAF7F2;
+  --color-gure-offwhite: #F5EFE6;
+  --color-gure-brown: #3E2C23;
+  --color-gure-darkbrown: #2B1E17;
+  --color-gure-gold: #D6B98C;
+  --color-gure-caramel: #C8A27C;
+  --font-sans: var(--font-sans, "Inter", sans-serif);
+  --font-serif: var(--font-serif, "Playfair Display", serif);
+}
+
+body {
+  background-color: var(--color-gure-cream);
+  color: var(--color-gure-darkbrown);
+}
+
+.reveal-type {
+  font-family: var(--font-serif);
+  font-size: 80px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+@media (max-width: 1024px) {
+  .reveal-type {
+    font-size: 50px;
+  }
+}
+@media (max-width: 768px) {
+  .reveal-type {
+    font-size: 40px;
+  }
+}
+
+.circle-mask {
+  mask-image: radial-gradient(circle, black 30%, rgba(0, 0, 0, 0) 30%);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 20%;
+}
+
+@keyframes swing {
+  0% { transform: rotate(90deg); }
+  100% { transform: rotate(-90deg); }
+}
+.animate-swing {
+  animation: swing 5s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-slow-spin {
+  animation: slow-spin 5s linear infinite;
+  transform-origin: center;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
